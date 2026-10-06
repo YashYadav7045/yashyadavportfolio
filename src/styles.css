@@ -271,9 +271,9 @@ footer { position:relative;padding:25px 5% 100px;display:flex;justify-content:sp
 @media(min-width:1500px) { .hero-content { padding-top:180px; } }
 @media(max-width:767px) {
  .site-header { top:23px; }.wordmark { font-size:17px; }.linkedin-link { font-size:10px; }
- .hero { min-height:660px;height:92svh;max-height:850px; }.hero-content { padding-top:145px;width:94%; }.hero h1>span { font-size:44px;line-height:1; }.hero h1 { font-size:11px;margin-top:36px; }
+ .hero { min-height:620px;height:80svh;max-height:760px; }.hero-content { padding-top:145px;width:94%; }.hero h1>span { font-size:44px;line-height:1; }.hero h1 { font-size:11px;margin-top:36px; }
  .hero-sticker { font-size:10px;padding:10px 12px; }.hero-sticker>span { width:25px;height:25px;font-size:19px; }
- .sticker-edit { left:9px;top:305px; }.sticker-strategy { right:9px;top:234px; }.sticker-art { right:25px;top:411px; }
+ .sticker-edit { left:15px;top:445px; }.sticker-strategy { right:9px;top:234px; }.sticker-art { right:10px;top:445px; }
  .hero-subline { font-size:8px;margin-top:92px; }.hero-corner { display:none; }.scroll-cue { bottom:28px; }
  .floating-dock { bottom:16px; }.dock-link { width:43px;height:43px; }
  .section-heading h2 { font-size:32px; }.section-heading { margin-bottom:35px; }.work-section { padding-top:70px; }
