@@ -39,7 +39,7 @@ export function FollowingEyes({ cursor = false, className = '' }: { cursor?: boo
     document.addEventListener('pointerleave', leave);
     return () => { window.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); };
   }, [cursor, reduce, x, y, px, py, opacity]);
-  return <motion.div ref={ref} aria-hidden="true" className={`following-eyes ${cursor ? 'cursor-eyes' : ''} ${className}`} style={cursor ? { x: sx, y: sy, opacity } : undefined}>{[0, 1].map(i => <span className="eye-white" key={i}><motion.i className="eye-pupil" style={{ x: pupilX, y: pupilY }} /></span>)}</motion.div>;
+  return <motion.div ref={ref} aria-hidden="true" className={`following-eyes ${cursor ? 'cursor-eyes' : ''} ${className}`} style={cursor ? { x: sx, y: sy, opacity } : {}}>{[0, 1].map(i => <span className="eye-white" key={i}><motion.i className="eye-pupil" style={{ x: pupilX, y: pupilY }} /></span>)}</motion.div>;
 }
 
 export function PaperDecor() {
