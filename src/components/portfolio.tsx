@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
-import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Camera, MessageCircle, Plus, Star, UserRound, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ArrowDown, ArrowUpRight, BriefcaseBusiness, Clapperboard, Image, Layers3, ListChecks, Plus, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { DockIcon, FollowingEyes, PaperDecor } from '@/components/portfolio-details';
 import landscape from '@/assets/landscape.png.asset.json';
 import result1 from '@/assets/Screenshot_2026-10-07_035952.png.asset.json';
 import result2 from '@/assets/Screenshot_2026-10-07_040001.png.asset.json';
@@ -30,11 +31,12 @@ export function PortfolioChrome() {
   return <>
     <header className="site-header"><Link to="/" className="wordmark">YASH YADAV<span>®</span></Link><a className="linkedin-link" href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a></header>
     <nav className="floating-dock" aria-label="Main navigation">
-      <Button asChild variant="ghost" className="dock-link dock-about"><Link to="/about" aria-label="About" title="About"><UserRound /><span>About</span></Link></Button>
-      <Button asChild variant="ghost" className="dock-link dock-work"><Link to="/work" aria-label="Work" title="Work"><Camera /><span>Work</span></Link></Button>
-      <Button asChild variant="ghost" className="dock-link dock-services"><Link to="/services" aria-label="Services" title="Services"><Star /><span>Services</span></Link></Button>
-      <Button asChild variant="ghost" className="dock-link dock-contact"><Link to="/contact" aria-label="Contact" title="Contact"><MessageCircle /><span>Contact</span><i /></Link></Button>
+      <Button asChild variant="ghost" className="dock-link dock-about"><Link to="/about" aria-label="About" title="About"><DockIcon index={0} /><span>About</span></Link></Button>
+      <Button asChild variant="ghost" className="dock-link dock-work"><Link to="/work" aria-label="Work" title="Work"><DockIcon index={1} /><span>Work</span></Link></Button>
+      <Button asChild variant="ghost" className="dock-link dock-services"><Link to="/services" aria-label="Services" title="Services"><DockIcon index={2} /><span>Services</span></Link></Button>
+      <Button asChild variant="ghost" className="dock-link dock-contact"><Link to="/contact" aria-label="Contact" title="Contact"><DockIcon index={3} /><span>Contact</span></Link></Button>
     </nav>
+    <FollowingEyes cursor />
   </>;
 }
 
@@ -101,12 +103,18 @@ const services = [
   ['3D Exploration', 'A growing creative practice — experimenting with dimension, form, and motion.'],
 ];
 export function ServicesSection() {
-  const [open, setOpen] = useState<number | null>(0);
-  return <section className="services-section content-width"><SectionTitle label="Services" title="WHERE I CAN HELP YOU." /><div className="service-list">{services.map(([name, description], index) => <Reveal key={name}><Button className="service-row" variant="ghost" aria-expanded={open === index} onClick={() => setOpen(open === index ? null : index)}><span className="service-number">0{index + 1}</span><span>{name}</span><ArrowUpRight className={open === index ? 'arrow-active' : ''} /></Button>{open === index && <motion.p initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="service-description">{description}</motion.p>}</Reveal>)}</div></section>;
+  const [open, setOpen] = useState<number | null>(null);
+  const reduce = useReducedMotion();
+  const icons = [Clapperboard, Sparkles, ListChecks, Image, Layers3];
+  return <section className="services-section paper-section"><PaperDecor /><div className="content-width"><SectionTitle label="Services" title="WHERE I CAN HELP YOU" /><div className="service-list">{services.map(([name, description], index) => { const Icon = icons[index]; return <Reveal key={name} className={`service-item service-${index}`}><Button className="service-row" variant="ghost" aria-expanded={open === index} aria-controls={`service-detail-${index}`} onClick={() => setOpen(open === index ? null : index)}><span>{name}</span><span className="service-icon">{Icon && <Icon />}</span></Button><AnimatePresence initial={false}>{open === index && <motion.div id={`service-detail-${index}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }} className="service-detail"><p className="service-description">{description}</p></motion.div>}</AnimatePresence></Reveal>; })}</div></div></section>;
 }
 
 export function ClientsSection() {
-  return <section className="clients-section content-width"><SectionTitle label="Clients" title="GOOD PEOPLE. GREAT COLLABORATIONS." /><div className="client-grid">{['Brian Waters', 'Melina Boswell', 'Stacy Olinger'].map((name, i) => <Reveal className={`client-item client-${i}`} key={name}><span className="client-symbol">{['✳', '✺', '✦'][i]}</span><h3>{name}</h3><span>Creative collaboration</span></Reveal>)}</div></section>;
+  return <section className="clients-section paper-section"><PaperDecor /><div className="content-width"><SectionTitle label="Collaborations" title="GOOD PEOPLE. GREAT COLLABORATIONS." /><div className="client-grid">{['Brian Waters', 'Melina Boswell', 'Stacy Olinger'].map((name, i) => <Reveal className={`client-item client-${i}`} key={name}><span className="card-pin" aria-hidden="true" /><div className="client-person"><span className="client-avatar">{name.split(' ').map(word => word[0]).join('')}</span><div><h3>{name}</h3><span>Creative collaboration</span></div></div><span className="client-symbol" aria-hidden="true">{['✳', '✺', '✦'][i]}</span><p className="client-card-label">Good people.<br />Great collaborations.</p><a href={linkedin} target="_blank" rel="noreferrer" className="client-profile-link">Yash’s creative experience <ArrowUpRight size={15} /></a><span className="card-fold" aria-hidden="true" /></Reveal>)}</div></div></section>;
+}
+
+export function ExperienceSection() {
+  return <section className="experience-section content-width"><SectionTitle label="Experience" title="WHERE I’VE WORKED." /><div className="experience-list"><Reveal className="experience-row"><span className="experience-mark experience-kliq" aria-hidden="true">ϟ</span><div><h3>COO <span>Kliq</span></h3><p>Chief Operating Officer at KLIQ Media</p><span className="experience-meta">Aug 2026 — Present · Part-time</span><span className="experience-meta">Mumbai, Maharashtra, India · Remote</span><span className="experience-skill">Operations Management · Management</span></div></Reveal><Reveal className="experience-row"><span className="experience-mark experience-omm" aria-hidden="true">◈</span><div><h3>Video Editor <span>One Million Media</span></h3><p>Video Editor at One Million Media</p><span className="experience-meta">Apr 2025 — Present · Part-time</span><span className="experience-meta">California, United States · Remote</span><span className="experience-skill">Video Editing</span></div></Reveal></div><Button asChild variant="ghost" className="experience-link"><a href={linkedin} target="_blank" rel="noreferrer">View on LinkedIn <ArrowUpRight size={17} /></a></Button></section>;
 }
 
 const faqs = [
@@ -121,7 +129,8 @@ export function FaqSection() {
 }
 
 export function ContactSection() {
-  return <section className="contact-section"><img src={landscape.url} className="contact-landscape" alt="Green hills in the sunshine" /><div className="contact-inner"><span className="section-label">LET’S MAKE SOMETHING GOOD</span><Reveal><h2>LET’S BUILD<br />SOMETHING<br /><em>MEMORABLE.</em></h2></Reveal><p>Have a story? Let’s give it the attention it deserves.</p><Button asChild className="pill-button contact-button"><a href={booking} target="_blank" rel="noreferrer">Let’s chat <ArrowUpRight /></a></Button></div><footer><Link to="/" className="wordmark">YASH YADAV®</Link><span>CREATIVE BY NATURE.</span><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a></footer></section>;
+  const bounds = useRef<HTMLDivElement>(null);
+  return <section className="contact-section"><div className="contact-pattern" aria-hidden="true">LET’S WORK TOGETHER · LET’S WORK TOGETHER · LET’S WORK TOGETHER</div><div className="contact-panel" ref={bounds}><img src={landscape.url} className="contact-landscape" alt="Green hills in the sunshine" /><div className="contact-socials"><Button asChild variant="secondary" size="icon"><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><span className="social-in">in</span></a></Button><Button asChild variant="secondary" size="icon"><a href={booking} target="_blank" rel="noreferrer" aria-label="Book a call" title="Book a call"><BriefcaseBusiness size={17} /></a></Button></div><p className="contact-topline">— Have an idea?<br />Let’s turn it into a story<br />worth remembering.</p><FollowingEyes className="contact-eyes" /><div className="contact-inner"><Reveal><h2>LET’S BUILD<br />SOMETHING<br /><em>MEMORABLE.</em></h2></Reveal><motion.div drag dragConstraints={bounds} className="hero-sticker contact-sticker-edit"><span>✳</span> Video Editing</motion.div><motion.div drag dragConstraints={bounds} className="hero-sticker contact-sticker-art"><span>✦</span> Thumbnail Art</motion.div><motion.div drag dragConstraints={bounds} className="hero-sticker contact-sticker-3d"><span>✺</span> 3D Exploration</motion.div></div><Button asChild className="contact-button"><a href={booking} target="_blank" rel="noreferrer">Let’s chat <ArrowUpRight /></a></Button></div><footer><Link to="/" className="wordmark">YASH YADAV®</Link><span>CREATIVE BY NATURE.</span><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a></footer></section>;
 }
 
 export function PageIntro({ eyebrow, title }: { eyebrow: string; title: string }) { return <div className="page-intro content-width"><span className="section-label">{eyebrow}</span><h1>{title}</h1></div>; }
