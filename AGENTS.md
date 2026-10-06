@@ -14,3 +14,5 @@
 - Store uploaded and downloaded media as Lovable Assets pointers to avoid committing binary media.
 - Use Motion for entrance and draggable-sticker interactions, respecting reduced-motion preferences.
 - Keep shareable content pages on distinct TanStack routes with route-specific metadata.
+- Keep dock artwork, decorative paper details, and pointer-following eyes in a shared presentation module so all portfolio pages use the same lightweight effects.
+- Use Motion springs for pointer movement and CSS easing for control feedback, disabling decorative tracking for reduced motion and coarse pointers to preserve accessibility.
