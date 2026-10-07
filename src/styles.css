@@ -161,7 +161,9 @@
  --shadow-soft: 0 8px 30px oklch(0.2 0 0 / 12%);
  --shadow-dock: 0 6px 24px oklch(0.2 0 0 / 20%);
 }
-html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+html { scroll-padding-top: 60px; }
+html.lenis, html.lenis body { height:auto; }
+.lenis.lenis-smooth { scroll-behavior:auto !important; }
 body { font-family: var(--font-sans); letter-spacing: 0; }
 button,a { -webkit-tap-highlight-color: transparent; }
 .site-header { position: absolute; z-index: 20; top: 28px; left: 5%; width: 90%; display: flex; justify-content: center; align-items:center; color: var(--hero-foreground); }
