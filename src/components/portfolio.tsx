@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
+import Lenis from 'lenis';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, BriefcaseBusiness, Clapperboard, Image, Layers3, ListChecks, Plus, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -49,15 +50,36 @@ function useScrollBlur() {
   }, [reduce]);
 }
 
+let lenis: Lenis | null = null;
+function goTo(e: React.MouseEvent, id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  history.replaceState(null, '', `#${id}`);
+  if (lenis) lenis.scrollTo(el, { offset: -20, duration: 1.4 }); else el.scrollIntoView({ behavior: 'smooth' });
+}
+function useSmoothScroll() {
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (reduce) return;
+    const l = new Lenis({ lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true });
+    lenis = l;
+    let raf = 0;
+    const loop = (t: number) => { l.raf(t); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    const hash = window.location.hash.slice(1);
+    if (hash) setTimeout(() => { const el = document.getElementById(hash); if (el) l.scrollTo(el, { offset: -20, immediate: true }); }, 100);
+    return () => { cancelAnimationFrame(raf); l.destroy(); lenis = null; };
+  }, [reduce]);
+}
+
 export function PortfolioChrome() {
   useScrollBlur();
+  useSmoothScroll();
   return <>
     <header className="site-header"><Link to="/" className="wordmark">YASH YADAV<span>®</span></Link><a className="linkedin-link" href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a></header>
     <nav className="floating-dock" aria-label="Main navigation">
-      <Button asChild variant="ghost" className="dock-link dock-about"><Link to="/about" aria-label="About" title="About"><DockIcon index={0} /><span>About</span></Link></Button>
-      <Button asChild variant="ghost" className="dock-link dock-work"><Link to="/work" aria-label="Work" title="Work"><DockIcon index={1} /><span>Work</span></Link></Button>
-      <Button asChild variant="ghost" className="dock-link dock-services"><Link to="/services" aria-label="Services" title="Services"><DockIcon index={2} /><span>Services</span></Link></Button>
-      <Button asChild variant="ghost" className="dock-link dock-contact"><Link to="/contact" aria-label="Contact" title="Contact"><DockIcon index={3} /><span>Contact</span></Link></Button>
+      {(['about','work','services','contact'] as const).map((id, i) => <Button key={id} asChild variant="ghost" className={`dock-link dock-${id}`}><a href={`/#${id}`} onClick={e => goTo(e, id)} aria-label={id} title={id[0].toUpperCase()+id.slice(1)}><DockIcon index={i} /><span>{id[0].toUpperCase()+id.slice(1)}</span></a></Button>)}
     </nav>
     <FollowingEyes cursor />
   </>;
@@ -77,7 +99,7 @@ export function Hero() {
       <motion.div drag dragConstraints={bounds} dragElastic={0.12} whileDrag={{ scale: 1.08 }} className="hero-sticker sticker-art"><span>✺</span> Thumbnails & 3D <i /></motion.div>
       <p className="hero-subline">VIDEO EDITOR · CONTENT STRATEGIST · PROJECT MANAGER</p>
     </div>
-    <a className="scroll-cue" href="#selected-work">Selected work <ArrowDown size={16} /></a>
+    <a className="scroll-cue" href="#work">Selected work <ArrowDown size={16} /></a>
     <span className="hero-corner">A LITTLE STRATEGY. A LOT OF SOUL.</span>
   </section>;
 }
@@ -101,7 +123,7 @@ export function WorkSection() {
     return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', close); };
   }, [selected]);
   const chosen = selected === null ? null : selected === 4 ? { asset: thumbnail, title: 'Stormy lighthouse expedition' } : results[selected];
-  return <section className="work-section content-width" id="selected-work">
+  return <section className="work-section content-width" id="work">
     <SectionTitle label="Selected work" title="NOT JUST VISUALS. I MAKE CONTENT COME ALIVE." />
     <Reveal className="work-project">
       <div className="results-stage">{results.map((item, index) => <div key={item.title} className="result-image-button"><img src={item.asset.url} alt={`${item.title} — ${item.views} views`} /></div>)}</div>
@@ -115,7 +137,7 @@ export function WorkSection() {
 }
 
 export function AboutSection() {
-  return <section className="about-section content-width"><SectionTitle label="About me" title="I MAKE STORIES PEOPLE REMEMBER." /><div className="about-grid"><Reveal><p className="large-copy">An editor’s eye.<br />A strategist’s mind.<br /><span>A creator’s curiosity.</span></p></Reveal><Reveal><p className="body-copy">I’m Yash — a video editor, content strategist, and project manager. I bring the story, the edit, and the moving pieces together to make content that feels human and earns attention.</p><p className="body-copy">From scroll-stopping thumbnails to exploring the world of 3D, I’m always finding another way to make an idea come alive.</p><Button asChild className="pill-button"><a href={linkedin} target="_blank" rel="noreferrer">My experience on LinkedIn <ArrowUpRight /></a></Button></Reveal></div><div className="about-facts"><Reveal><strong>2M+</strong><span>Views across selected edits</span></Reveal><Reveal><strong>5</strong><span>Creative skills, one vision</span></Reveal><Reveal><strong>100%</strong><span>Story-first approach</span></Reveal></div></section>;
+  return <section className="about-section content-width" id="about"><SectionTitle label="About me" title="I MAKE STORIES PEOPLE REMEMBER." /><div className="about-grid"><Reveal><p className="large-copy">An editor’s eye.<br />A strategist’s mind.<br /><span>A creator’s curiosity.</span></p></Reveal><Reveal><p className="body-copy">I’m Yash — a video editor, content strategist, and project manager. I bring the story, the edit, and the moving pieces together to make content that feels human and earns attention.</p><p className="body-copy">From scroll-stopping thumbnails to exploring the world of 3D, I’m always finding another way to make an idea come alive.</p><Button asChild className="pill-button"><a href={linkedin} target="_blank" rel="noreferrer">My experience on LinkedIn <ArrowUpRight /></a></Button></Reveal></div><div className="about-facts"><Reveal><strong>2M+</strong><span>Views across selected edits</span></Reveal><Reveal><strong>5</strong><span>Creative skills, one vision</span></Reveal><Reveal><strong>100%</strong><span>Story-first approach</span></Reveal></div></section>;
 }
 
 const services = [
@@ -129,7 +151,7 @@ export function ServicesSection() {
   const [open, setOpen] = useState<number | null>(null);
   const reduce = useReducedMotion();
   const icons = [Clapperboard, Sparkles, ListChecks, Image, Layers3];
-  return <section className="services-section paper-section"><PaperDecor /><div className="content-width"><SectionTitle label="Services" title="WHERE I CAN HELP YOU" /><div className="service-list">{services.map(([name, description], index) => { const Icon = icons[index]; return <Reveal key={name} className={`service-item service-${index}`}><Button className="service-row" variant="ghost" aria-expanded={open === index} aria-controls={`service-detail-${index}`} onClick={() => setOpen(open === index ? null : index)}><span>{name}</span><span className="service-icon">{Icon && <Icon />}</span></Button><AnimatePresence initial={false}>{open === index && <motion.div id={`service-detail-${index}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }} className="service-detail"><p className="service-description">{description}</p></motion.div>}</AnimatePresence></Reveal>; })}</div></div></section>;
+  return <section className="services-section paper-section" id="services"><PaperDecor /><div className="content-width"><SectionTitle label="Services" title="WHERE I CAN HELP YOU" /><div className="service-list">{services.map(([name, description], index) => { const Icon = icons[index]; return <Reveal key={name} className={`service-item service-${index}`}><Button className="service-row" variant="ghost" aria-expanded={open === index} aria-controls={`service-detail-${index}`} onClick={() => setOpen(open === index ? null : index)}><span>{name}</span><span className="service-icon">{Icon && <Icon />}</span></Button><AnimatePresence initial={false}>{open === index && <motion.div id={`service-detail-${index}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }} className="service-detail"><p className="service-description">{description}</p></motion.div>}</AnimatePresence></Reveal>; })}</div></div></section>;
 }
 
 const reviews = ['Yash turned raw footage into a story people actually finished watching. Fast, sharp, and easy to work with.', 'Our hooks got stronger and our views followed. He thinks like a strategist, not just an editor.', 'Organised, creative, and always one step ahead of the timeline. A true creative partner.'];
@@ -154,7 +176,7 @@ export function FaqSection() {
 
 export function ContactSection() {
   const bounds = useRef<HTMLDivElement>(null);
-  return <section className="contact-section"><div className="contact-pattern" aria-hidden="true">LET’S WORK TOGETHER · LET’S WORK TOGETHER · LET’S WORK TOGETHER</div><div className="contact-panel" ref={bounds}><img src={landscape.url} className="contact-landscape" alt="Green hills in the sunshine" /><div className="contact-socials"><Button asChild variant="secondary" size="icon"><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><span className="social-in">in</span></a></Button><Button asChild variant="secondary" size="icon"><a href={booking} target="_blank" rel="noreferrer" aria-label="Book a call" title="Book a call"><BriefcaseBusiness size={17} /></a></Button></div><p className="contact-topline">— Have an idea?<br />Let’s turn it into a story<br />worth remembering.</p><div className="contact-inner"><Reveal><h2>LET’S BUILD<br />SOMETHING<br /><em>MEMORABLE.</em></h2></Reveal><motion.div drag dragConstraints={bounds} className="hero-sticker contact-sticker-edit"><span>✳</span> Video Editing</motion.div><motion.div drag dragConstraints={bounds} className="hero-sticker contact-sticker-art"><span>✦</span> Thumbnail Art</motion.div><motion.div drag dragConstraints={bounds} className="hero-sticker contact-sticker-3d"><span>✺</span> 3D Exploration</motion.div></div><Button asChild className="contact-button"><a href={booking} target="_blank" rel="noreferrer">Let’s chat <ArrowUpRight /></a></Button></div><footer><Link to="/" className="wordmark">YASH YADAV®</Link><span>CREATIVE BY NATURE.</span><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a></footer></section>;
+  return <section className="contact-section" id="contact"><div className="contact-pattern" aria-hidden="true">LET’S WORK TOGETHER · LET’S WORK TOGETHER · LET’S WORK TOGETHER</div><div className="contact-panel" ref={bounds}><img src={landscape.url} className="contact-landscape" alt="Green hills in the sunshine" /><div className="contact-socials"><Button asChild variant="secondary" size="icon"><a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><span className="social-in">in</span></a></Button><Button asChild variant="secondary" size="icon"><a href={booking} target="_blank" rel="noreferrer" aria-label="Book a call" title="Book a call"><BriefcaseBusiness size={17} /></a></Button></div><p className="contact-topline">— Have an idea?<br />Let’s turn it into a story<br />worth remembering.</p><div className="contact-inner"><Reveal><h2>LET’S BUILD<br />SOMETHING<br /><em>MEMORABLE.</em></h2></Reveal><motion.div drag dragConstraints={bounds} className="hero-sticker contact-sticker-edit"><span>✳</span> Video Editing</motion.div><motion.div drag dragConstraints={bounds} className="hero-sticker contact-sticker-art"><span>✦</span> Thumbnail Art</motion.div><motion.div drag dragConstraints={bounds} className="hero-sticker contact-sticker-3d"><span>✺</span> 3D Exploration</motion.div></div><Button asChild className="contact-button"><a href={booking} target="_blank" rel="noreferrer">Let’s chat <ArrowUpRight /></a></Button></div><footer><Link to="/" className="wordmark">YASH YADAV®</Link><span>CREATIVE BY NATURE.</span><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a></footer></section>;
 }
 
 export function PageIntro({ eyebrow, title }: { eyebrow: string; title: string }) { return <div className="page-intro content-width"><span className="section-label">{eyebrow}</span><h1>{title}</h1></div>; }
