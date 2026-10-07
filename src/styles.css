@@ -410,3 +410,7 @@ footer { position:relative;padding:25px 5% 100px;display:flex;justify-content:sp
 @keyframes client-spin { to { rotate:360deg; } }
 @keyframes client-shimmer { 0%,100% { opacity:1; } 50% { opacity:.55; } }
 @media (prefers-reduced-motion: reduce) { .client-item,.client-symbol,.client-stars { animation:none; } }
+
+/* Scroll motion blur (only active while scrolling) */
+main { filter:blur(var(--scroll-blur, 0px)); will-change:auto; }
+html:not([style*="--scroll-blur"]) main { filter:none; }

@@ -27,7 +27,29 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
   return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
 }
 
+function useScrollBlur() {
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (reduce) return;
+    const root = document.documentElement;
+    let last = window.scrollY, lastT = performance.now(), blur = 0, frame = 0;
+    const tick = () => {
+      const now = performance.now(), y = window.scrollY;
+      const v = Math.abs(y - last) / Math.max(now - lastT, 1);
+      last = y; lastT = now;
+      blur += (Math.min(v * 1.6, 5) - blur) * 0.25;
+      if (blur < 0.05) { blur = 0; root.style.removeProperty('--scroll-blur'); frame = 0; return; }
+      root.style.setProperty('--scroll-blur', `${blur.toFixed(2)}px`);
+      frame = requestAnimationFrame(tick);
+    };
+    const onScroll = () => { if (!frame) { lastT = performance.now() - 16; frame = requestAnimationFrame(tick); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); root.style.removeProperty('--scroll-blur'); };
+  }, [reduce]);
+}
+
 export function PortfolioChrome() {
+  useScrollBlur();
   return <>
     <header className="site-header"><Link to="/" className="wordmark">YASH YADAV<span>®</span></Link><a className="linkedin-link" href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a></header>
     <nav className="floating-dock" aria-label="Main navigation">
