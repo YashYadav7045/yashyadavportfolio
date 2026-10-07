@@ -414,3 +414,6 @@ footer { position:relative;padding:25px 5% 100px;display:flex;justify-content:sp
 /* Scroll motion blur (only active while scrolling) */
 main { filter:blur(var(--scroll-blur, 0px)); will-change:auto; }
 html:not([style*="--scroll-blur"]) main { filter:none; }
+.client-symbol { align-self:flex-start;width:1em;height:1em;text-align:center;transform-origin:50% 50%; }
+.client-stars { color:oklch(0.78 0.16 80);animation:none; }
+.client-review { margin-top:4px; }

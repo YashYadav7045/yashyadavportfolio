@@ -32,17 +32,18 @@ function useScrollBlur() {
   useEffect(() => {
     if (reduce) return;
     const root = document.documentElement;
-    let last = window.scrollY, lastT = performance.now(), blur = 0, frame = 0;
+    let last = window.scrollY, lastT = performance.now(), target = 0, blur = 0, frame = 0;
     const tick = () => {
-      const now = performance.now(), y = window.scrollY;
-      const v = Math.abs(y - last) / Math.max(now - lastT, 1);
+      const now = performance.now(), y = window.scrollY, dt = Math.max(now - lastT, 8);
+      const v = Math.abs(y - last) / dt;
       last = y; lastT = now;
-      blur += (Math.min(v * 1.6, 5) - blur) * 0.25;
-      if (blur < 0.05) { blur = 0; root.style.removeProperty('--scroll-blur'); frame = 0; return; }
+      target = Math.min(v * 1.4, 4);
+      blur += (target - blur) * (target > blur ? 0.35 : 0.12);
+      if (blur < 0.04 && target === 0) { blur = 0; root.style.removeProperty('--scroll-blur'); frame = 0; return; }
       root.style.setProperty('--scroll-blur', `${blur.toFixed(2)}px`);
       frame = requestAnimationFrame(tick);
     };
-    const onScroll = () => { if (!frame) { lastT = performance.now() - 16; frame = requestAnimationFrame(tick); } };
+    const onScroll = () => { if (!frame) { last = window.scrollY; lastT = performance.now(); frame = requestAnimationFrame(tick); } };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); root.style.removeProperty('--scroll-blur'); };
   }, [reduce]);
