@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
 import { Link } from '@tanstack/react-router';
 import Lenis from 'lenis';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -51,7 +51,7 @@ function useScrollBlur() {
 }
 
 let lenis: Lenis | null = null;
-function goTo(e: React.MouseEvent, id: string) {
+function goTo(e: MouseEvent, id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   e.preventDefault();
