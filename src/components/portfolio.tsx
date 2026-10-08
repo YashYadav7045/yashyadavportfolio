@@ -66,7 +66,7 @@ export function PortfolioChrome() {
   return <>
     <header className="site-header"><Link to="/" className="wordmark">YASH YADAV<span>®</span></Link><a className="linkedin-link" href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a></header>
     <nav className="floating-dock" aria-label="Main navigation">
-      {(['work','about','services','contact'] as const).map((id, i) => <Button key={id} asChild variant="ghost" className={`dock-link dock-${id}`}><a href={`/#${id}`} onClick={e => goTo(e, id)} aria-label={id} title={id.charAt(0).toUpperCase()+id.slice(1)}><DockIcon index={i} /><span>{id.charAt(0).toUpperCase()+id.slice(1)}</span></a></Button>)}
+      {(['work','about','services','contact'] as const).map((id, i) => <Button key={id} asChild variant="ghost" className={`dock-link dock-${id}`}><a href={`/#${id}`} onClick={e => goTo(e, id)} aria-label={id} title={id.charAt(0).toUpperCase()+id.slice(1)}><DockIcon index={({ about: 0, work: 1, services: 2, contact: 3 } as const)[id]} /><span>{id.charAt(0).toUpperCase()+id.slice(1)}</span></a></Button>)}
     </nav>
     <FollowingEyes cursor />
   </>;
