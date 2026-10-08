@@ -10,7 +10,7 @@ import result1 from '@/assets/Screenshot_2026-10-07_035952.png.asset.json';
 import result2 from '@/assets/Screenshot_2026-10-07_040001.png.asset.json';
 import result3 from '@/assets/Screenshot_2026-10-07_040110.png.asset.json';
 import result4 from '@/assets/Screenshot_2026-10-07_040120.png.asset.json';
-import thumbnail from '@/assets/Stormy_Lighthouse_Skull_Expedition.png.asset.json';
+import thumbnail from '@/assets/danger-thumbnail.png.asset.json';
 import animation from '@/assets/animation.mp4.asset.json';
 import poster from '@/assets/animation-poster.jpg.asset.json';
 
@@ -122,7 +122,7 @@ export function WorkSection() {
     window.addEventListener('keydown', close);
     return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', close); };
   }, [selected]);
-  const chosen = selected === null ? null : selected === 4 ? { asset: thumbnail, title: 'Stormy lighthouse expedition' } : results[selected];
+  const chosen = selected === null ? null : selected === 4 ? { asset: thumbnail, title: 'Danger island thumbnail' } : results[selected];
   return <section className="work-section content-width" id="work">
     <SectionTitle label="Selected work" title="NOT JUST VISUALS. I MAKE CONTENT COME ALIVE." />
     <Reveal className="work-project">
@@ -130,7 +130,7 @@ export function WorkSection() {
       <div className="project-caption"><div><span className="project-kicker">01 / VIDEO EDITING & CONTENT STRATEGY</span><h3>Real stories. Real reach.</h3></div><span className="project-tag">2M+ combined views <ArrowUpRight size={18} /></span></div>
       <div className="work-note"><span className="scribble-star">✳</span><p>Sometimes, it doesn’t need<br /><strong>complex edits to go viral.</strong><small>Just the right story, a strong hook, and an edit that knows when to get out of the way. These results speak for themselves.</small></p></div>
     </Reveal>
-    <Reveal className="work-project"><Button variant="ghost" className="thumbnail-stage" onClick={() => setSelected(4)} aria-label="View lighthouse thumbnail"><img src={thumbnail.url} alt="Cinematic expedition thumbnail with an explorer, skull, and stormy lighthouse" /><span className="media-open"><ArrowUpRight /></span></Button><div className="project-caption"><div><span className="project-kicker">02 / THUMBNAIL ART</span><h3>The story starts before the click.</h3></div><span className="project-tag">Thumbnail design <ArrowUpRight size={18} /></span></div></Reveal>
+    <Reveal className="work-project"><Button variant="ghost" className="thumbnail-stage" onClick={() => setSelected(4)} aria-label="View danger island thumbnail"><img src={thumbnail.url} alt="Snorkeler looking shocked in the ocean beside an island with a Danger label" /><span className="media-open"><ArrowUpRight /></span></Button><div className="project-caption"><div><span className="project-kicker">02 / THUMBNAIL ART</span><h3>The story starts before the click.</h3></div><span className="project-tag">Thumbnail design <ArrowUpRight size={18} /></span></div></Reveal>
     <Reveal className="work-project"><div className="animation-stage"><video ref={video} src={animation.url} poster={poster.url} autoPlay={!reduce} loop muted playsInline aria-label="Motion design animation" /><Button variant="secondary" className="motion-control" onClick={() => { const el = video.current; if (!el) return; if (playing) el.pause(); else void el.play(); setPlaying(!playing); }} aria-label={playing ? 'Pause animation' : 'Play animation'}>{playing ? 'Pause' : 'Play'} <span>{playing ? 'Ⅱ' : '▷'}</span></Button></div><div className="project-caption"><div><span className="project-kicker">03 / MOTION DESIGN</span><h3>A little motion. A whole new feeling.</h3></div><span className="project-tag">Animation <ArrowUpRight size={18} /></span></div></Reveal>
     {chosen && <div className="lightbox" role="dialog" aria-modal="true" aria-label={chosen.title} onClick={() => setSelected(null)}><Button autoFocus variant="secondary" size="icon" className="lightbox-close" onClick={() => setSelected(null)} aria-label="Close preview"><X /></Button><img src={chosen.asset.url} alt={chosen.title} onClick={event => event.stopPropagation()} /><p>{chosen.title}</p></div>}
   </section>;
