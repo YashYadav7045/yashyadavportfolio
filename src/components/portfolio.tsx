@@ -13,6 +13,7 @@ import result4 from '@/assets/Screenshot_2026-10-07_040120.png.asset.json';
 import thumbnail from '@/assets/danger-thumbnail.png.asset.json';
 import animation from '@/assets/animation.mp4.asset.json';
 import poster from '@/assets/animation-poster.jpg.asset.json';
+import avatar from '@/assets/yash-avatar.png.asset.json';
 
 export const booking = 'https://cal.com/yash-yadav/query-calls';
 export const linkedin = 'https://www.linkedin.com/in/yashyadavae/';
@@ -65,16 +66,24 @@ function useSmoothScroll() {
     const l = new Lenis({ lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true });
     lenis = l;
     let raf = 0;
-    const loop = (t: number) => { l.raf(t); raf = requestAnimationFrame(loop); };
+    const root = document.documentElement;
+    let blur = 0;
+    const loop = (t: number) => {
+      l.raf(t);
+      const target = Math.min(Math.abs(l.velocity) * 0.06, 2.5);
+      blur += (target - blur) * 0.18;
+      if (blur < 0.05) { if (blur !== 0) { blur = 0; root.style.removeProperty('--scroll-blur'); } }
+      else root.style.setProperty('--scroll-blur', `${blur.toFixed(2)}px`);
+      raf = requestAnimationFrame(loop);
+    };
     raf = requestAnimationFrame(loop);
     const hash = window.location.hash.slice(1);
     if (hash) setTimeout(() => { const el = document.getElementById(hash); if (el) l.scrollTo(el, { offset: -20, immediate: true }); }, 100);
-    return () => { cancelAnimationFrame(raf); l.destroy(); lenis = null; };
+    return () => { cancelAnimationFrame(raf); l.destroy(); lenis = null; root.style.removeProperty('--scroll-blur'); };
   }, [reduce]);
 }
 
 export function PortfolioChrome() {
-  useScrollBlur();
   useSmoothScroll();
   return <>
     <header className="site-header"><Link to="/" className="wordmark">YASH YADAV<span>®</span></Link><a className="linkedin-link" href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a></header>
@@ -92,7 +101,7 @@ export function Hero() {
     <img className="hero-landscape" src={landscape.url} alt="Sunlit green hills beneath a blue sky and white clouds" />
     <div className="hero-shade" />
     <div className="hero-content">
-      <motion.div className="availability" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}><span className="initial-avatar">YY</span><div>YASH — CREATIVE PARTNER<small><i /> Available for projects</small></div></motion.div>
+      <motion.div className="availability" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}><img className="initial-avatar" src={avatar.url} alt="Yash Yadav" /><div>YASH — CREATIVE PARTNER<small><i /> Available for projects</small></div></motion.div>
       <motion.h1 initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.15 }}>YASH YADAV<span>CONTENT THAT<br />MAKES PEOPLE<br />LOOK TWICE.</span></motion.h1>
       <motion.div drag dragConstraints={bounds} dragElastic={0.12} whileDrag={{ scale: 1.08 }} className="hero-sticker sticker-edit"><span>✳</span> Video Editing <i /></motion.div>
       <motion.div drag dragConstraints={bounds} dragElastic={0.12} whileDrag={{ scale: 1.08 }} className="hero-sticker sticker-strategy"><span>✦</span> Content Strategy <i /></motion.div>

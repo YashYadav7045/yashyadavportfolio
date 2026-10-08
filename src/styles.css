@@ -176,7 +176,7 @@ body:has(.page-intro) .site-header { color: var(--foreground); }
 .hero-shade { position:absolute; inset:0; background:var(--shade); }
 .hero-content { position:relative; text-align:center; padding-top:160px; width:min(820px, 90%); margin:auto; }
 .availability { display:inline-flex; align-items:center; gap:10px; padding:10px 15px 10px 10px; border:1px solid var(--glass-border); background:var(--glass); border-radius:13px; text-align:left; font-size:11px; backdrop-filter:blur(12px); }
-.initial-avatar { width:32px;height:32px;display:grid;place-items:center;background:var(--lime);color:var(--foreground);border-radius:50%;font-size:11px;font-weight:800; }
+.initial-avatar { width:32px;height:32px;object-fit:cover;flex-shrink:0;display:grid;place-items:center;background:var(--lime);color:var(--foreground);border-radius:50%;font-size:11px;font-weight:800; }
 .availability small { display:flex;align-items:center;gap:5px;font-size:10px;margin-top:3px; }
 .availability i { width:5px;height:5px;border-radius:50%;background:var(--lime); }
 .hero h1 { font-size:14px;font-weight:500;margin-top:37px; }
@@ -414,7 +414,8 @@ footer { position:relative;padding:25px 5% 100px;display:flex;justify-content:sp
 @media (prefers-reduced-motion: reduce) { .client-item,.client-symbol,.client-stars { animation:none; } }
 
 /* Scroll motion blur (only active while scrolling) */
-main { filter:blur(var(--scroll-blur, 0px)); will-change:auto; }
+main { filter:blur(var(--scroll-blur, 0px)); }
+html[style*="--scroll-blur"] main { will-change:filter; }
 html:not([style*="--scroll-blur"]) main { filter:none; }
 .client-symbol { align-self:flex-start;width:1em;height:1em;text-align:center;transform-origin:50% 50%; }
 .client-stars { color:oklch(0.78 0.16 80);animation:none; }
