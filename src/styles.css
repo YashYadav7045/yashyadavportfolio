@@ -419,3 +419,8 @@ html:not([style*="--scroll-blur"]) main { filter:none; }
 .client-symbol { align-self:flex-start;width:1em;height:1em;text-align:center;transform-origin:50% 50%; }
 .client-stars { color:oklch(0.78 0.16 80);animation:none; }
 .client-review { margin-top:4px; }
+
+/* Fit first and last screens to the viewport */
+.hero { height:100svh !important; min-height:560px !important; max-height:none !important; }
+.contact-section { display:flex; flex-direction:column; min-height:100svh !important; box-sizing:border-box; }
+.contact-panel { flex:1; min-height:520px !important; }
