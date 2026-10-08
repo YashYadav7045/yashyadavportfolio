@@ -79,7 +79,7 @@ export function Hero() {
     <img className="hero-landscape" src={landscape.url} alt="Sunlit green hills beneath a blue sky and white clouds" />
     <div className="hero-shade" />
     <div className="hero-content">
-      <motion.div className="availability" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}><img className="initial-avatar" src={avatar.url} alt="Yash Yadav" /><div>YASH — CREATIVE PARTNER<small><i /> Available for projects</small></div></motion.div>
+      <motion.a href={booking} target="_blank" rel="noreferrer" className="availability" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} whileHover={reduce ? {} : { y: -3, scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}><img className="initial-avatar" src={avatar.url} alt="Yash Yadav" /><div>YASH — CREATIVE PARTNER<small><i /> Available for projects</small></div><ArrowUpRight className="availability-arrow" size={15} /></motion.a>
       <motion.h1 initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.15 }}>YASH YADAV<span>CONTENT THAT<br />MAKES PEOPLE<br />LOOK TWICE.</span></motion.h1>
       <motion.div drag dragConstraints={bounds} dragElastic={0.12} whileDrag={{ scale: 1.08 }} className="hero-sticker sticker-edit"><span>✳</span> Video Editing <i /></motion.div>
       <motion.div drag dragConstraints={bounds} dragElastic={0.12} whileDrag={{ scale: 1.08 }} className="hero-sticker sticker-strategy"><span>✦</span> Content Strategy <i /></motion.div>
