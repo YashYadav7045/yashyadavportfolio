@@ -48,7 +48,7 @@ function useSmoothScroll() {
     let blur = 0;
     const loop = (t: number) => {
       l.raf(t);
-      const target = Math.min(Math.abs(l.velocity) * 0.06, 2.5);
+      const target = Math.max(0, Math.min((Math.abs(l.velocity) - 4) * 0.025, 0.9));
       blur += (target - blur) * 0.18;
       if (blur < 0.05) { if (blur !== 0) { blur = 0; root.style.removeProperty('--scroll-blur'); } }
       else root.style.setProperty('--scroll-blur', `${blur.toFixed(2)}px`);

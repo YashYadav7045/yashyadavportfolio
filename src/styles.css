@@ -425,3 +425,7 @@ html:not([style*="--scroll-blur"]) main { filter:none; }
 .hero { height:100svh !important; min-height:560px !important; max-height:none !important; }
 .contact-section { display:flex; flex-direction:column; min-height:100svh !important; box-sizing:border-box; }
 .contact-panel { flex:1; min-height:520px !important; }
+.floating-dock { align-items:center;justify-content:center;width:max-content;max-width:calc(100vw - 24px); }
+.dock-link { display:flex;align-items:center;justify-content:center;flex:0 0 auto; }
+.dock-link>.dock-art { margin:auto; }
+.dock-link>span:not(.dock-art) { left:50%;transform:translateX(-50%);white-space:nowrap; }
