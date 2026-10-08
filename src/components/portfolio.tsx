@@ -29,28 +29,6 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
   return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
 }
 
-function useScrollBlur() {
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    if (reduce) return;
-    const root = document.documentElement;
-    let last = window.scrollY, lastT = performance.now(), target = 0, blur = 0, frame = 0;
-    const tick = () => {
-      const now = performance.now(), y = window.scrollY, dt = Math.max(now - lastT, 8);
-      const v = Math.abs(y - last) / dt;
-      last = y; lastT = now;
-      target = Math.min(v * 1.4, 4);
-      blur += (target - blur) * (target > blur ? 0.35 : 0.12);
-      if (blur < 0.04 && target === 0) { blur = 0; root.style.removeProperty('--scroll-blur'); frame = 0; return; }
-      root.style.setProperty('--scroll-blur', `${blur.toFixed(2)}px`);
-      frame = requestAnimationFrame(tick);
-    };
-    const onScroll = () => { if (!frame) { last = window.scrollY; lastT = performance.now(); frame = requestAnimationFrame(tick); } };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); root.style.removeProperty('--scroll-blur'); };
-  }, [reduce]);
-}
-
 let lenis: Lenis | null = null;
 function goTo(e: MouseEvent, id: string) {
   const el = document.getElementById(id);
