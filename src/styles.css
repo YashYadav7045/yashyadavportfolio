@@ -429,3 +429,13 @@ html:not([style*="--scroll-blur"]) main { filter:none; }
 .dock-link { display:flex;align-items:center;justify-content:center;flex:0 0 auto; }
 .dock-link>.dock-art { margin:auto; }
 .dock-link>span:not(.dock-art) { left:50%;transform:translateX(-50%);white-space:nowrap; }
+.availability { color:var(--foreground);text-decoration:none;cursor:pointer;line-height:1.25;font-weight:700;letter-spacing:.02em;box-shadow:var(--shadow-soft);transition:background .3s,border-color .3s; }
+.availability:hover { background:var(--card);border-color:var(--foreground); }
+.availability small { font-weight:500;opacity:.8;letter-spacing:0; }
+.availability i { animation:avail-pulse 1.8s ease-in-out infinite; }
+.initial-avatar { width:36px;height:36px;border:2px solid var(--card);transition:transform .4s var(--ease-smooth); }
+.availability:hover .initial-avatar { transform:rotate(-8deg) scale(1.08); }
+.availability-arrow { margin-left:4px;transition:transform .3s; }
+.availability:hover .availability-arrow { transform:translate(2px,-2px); }
+@keyframes avail-pulse { 0%,100% { box-shadow:0 0 0 0 color-mix(in oklab,var(--lime) 70%,transparent); } 50% { box-shadow:0 0 0 5px transparent; } }
+@media (prefers-reduced-motion: reduce) { .availability i { animation:none; } }
